@@ -1,0 +1,18 @@
+services:
+  mysql-new-file:
+    image: mysql
+    ports:
+      - 3320:3306  # Changed from 3310 to 3320
+    environment:
+      - MYSQL_ROOT_PASSWORD=xyz123
+      - MYSQL_DATABASE=samni
+  lib-system:
+    image: new-image
+    ports:
+      - 8082:8091
+    environment:
+      - MYSQL_HOST=mysql-new-file
+      - MYSQL_PORT=3320  # Updated to match the new port
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=xyz123
+      - MYSQL_DATABASE=samni
